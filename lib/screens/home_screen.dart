@@ -111,12 +111,7 @@ class _HomeScreenState extends State<HomeScreen> {
         title: const Text("🎓 Student To-Do Planner"),
         centerTitle: true,
       ),
-      body: Row(
-        children: [
-          _buildLeftPanel(),
-          _buildTodoList(),
-        ],
-      ),
+      body: Row(children: [_buildLeftPanel(), _buildTodoList()]),
     );
   }
 
@@ -159,9 +154,12 @@ class _HomeScreenState extends State<HomeScreen> {
             const SizedBox(height: 15),
 
             DropdownButtonFormField(
-              value: selectedCategory,
+              initialValue: selectedCategory,
               items: const [
-                DropdownMenuItem(value: "Assignment", child: Text("Assignment")),
+                DropdownMenuItem(
+                  value: "Assignment",
+                  child: Text("Assignment"),
+                ),
                 DropdownMenuItem(value: "Exam", child: Text("Exam")),
                 DropdownMenuItem(value: "Personal", child: Text("Personal")),
               ],
@@ -254,7 +252,9 @@ class _HomeScreenState extends State<HomeScreen> {
                     style: ElevatedButton.styleFrom(
                       minimumSize: const Size(double.infinity, 45),
                     ),
-                    child: Text(editingIndex != null ? "Update Task" : "Add Task"),
+                    child: Text(
+                      editingIndex != null ? "Update Task" : "Add Task",
+                    ),
                   ),
                 ),
                 if (editingIndex != null) ...[

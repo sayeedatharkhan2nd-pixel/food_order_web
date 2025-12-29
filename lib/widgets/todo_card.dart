@@ -30,17 +30,19 @@ class TodoCard extends StatelessWidget {
     if (todo.dueDate == null && todo.dueTime == null) {
       return "No due date";
     }
-    
+
     String dateStr = "";
     if (todo.dueDate != null) {
-      dateStr = "${todo.dueDate!.day}/${todo.dueDate!.month}/${todo.dueDate!.year}";
+      dateStr =
+          "${todo.dueDate!.day}/${todo.dueDate!.month}/${todo.dueDate!.year}";
     }
-    
+
     String timeStr = "";
     if (todo.dueTime != null) {
-      timeStr = "${todo.dueTime!.hour.toString().padLeft(2, '0')}:${todo.dueTime!.minute.toString().padLeft(2, '0')}";
+      timeStr =
+          "${todo.dueTime!.hour.toString().padLeft(2, '0')}:${todo.dueTime!.minute.toString().padLeft(2, '0')}";
     }
-    
+
     if (dateStr.isNotEmpty && timeStr.isNotEmpty) {
       return "$dateStr at $timeStr";
     } else if (dateStr.isNotEmpty) {
@@ -54,9 +56,7 @@ class TodoCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Card(
       elevation: 4,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -102,10 +102,7 @@ class TodoCard extends StatelessWidget {
                 padding: const EdgeInsets.only(left: 56, bottom: 12),
                 child: Text(
                   todo.description,
-                  style: const TextStyle(
-                    fontSize: 14,
-                    color: Colors.grey,
-                  ),
+                  style: const TextStyle(fontSize: 14, color: Colors.grey),
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                 ),
@@ -114,7 +111,11 @@ class TodoCard extends StatelessWidget {
               padding: const EdgeInsets.only(left: 56),
               child: Row(
                 children: [
-                  const Icon(Icons.calendar_today, size: 16, color: Colors.indigo),
+                  const Icon(
+                    Icons.calendar_today,
+                    size: 16,
+                    color: Colors.indigo,
+                  ),
                   const SizedBox(width: 6),
                   Text(
                     _formatDateTime(),
